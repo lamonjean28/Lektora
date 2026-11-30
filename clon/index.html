@@ -1,19 +1,72 @@
 <!doctype html>
 <html lang="es">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Recreación · Inicio</title>
-    <link rel="stylesheet" href="./styles.css" />
-  </head>
-  <body>
-    <header>
-      <!-- Tu marca, no la del sitio original -->
-    </header>
-    <main>
-      <!-- Pantalla 1 de 3 -->
-    </main>
-    <footer></footer>
-    <script src="./main.js"></script>
-  </body>
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Catálogo de libros y descubrimiento en Lektora." />
+  <title>Lektora · Descubrir</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+
+<body data-page="catalogo">
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand-logo" href="./index.html">
+        <span class="brand-badge" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
+            <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
+          </svg>
+        </span>
+        <span>Lektora</span>
+      </a>
+      <nav class="nav-menu" aria-label="Navegación principal">
+        <a class="nav-item active" href="./index.html">Descubrir</a>
+        <a class="nav-item" href="./estanterias.html">Mis estanterías</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="main-content">
+    <h1 class="page-heading">Descubrir libros</h1>
+    <p class="page-lead">Explora títulos, filtra por género o estantería y organiza tu lectura en Lektora.</p>
+
+    <section class="filters-panel" aria-label="Búsqueda y filtros">
+      <div class="control-group">
+        <label for="busqueda-input">Buscar por título o autor</label>
+        <input id="busqueda-input" type="search" placeholder="Escribe un título o autor..." />
+      </div>
+      <div class="control-group">
+        <label for="genero-select">Género</label>
+        <select id="genero-select">
+          <option value="all">Todos los géneros</option>
+          <option value="Ingeniería">Ingeniería</option>
+          <option value="Narrativa">Narrativa</option>
+          <option value="Ciencia">Ciencia</option>
+        </select>
+      </div>
+      <div class="control-group">
+        <label for="estanteria-filtro">Estantería</label>
+        <select id="estanteria-filtro">
+          <option value="all">Todas</option>
+          <option value="want_to_read">Quiero leer</option>
+          <option value="currently_reading">Leyendo</option>
+          <option value="read">Leído</option>
+          <option value="none">Sin estantería</option>
+        </select>
+      </div>
+    </section>
+
+    <p id="conteo-resultados" class="status-bar" aria-live="polite"></p>
+    <section id="catalogo-lista" class="catalog-grid" aria-label="Listado de libros"></section>
+  </main>
+
+  <footer class="site-footer">
+    Lektora · Prototipo Sprint 1 (HTML, CSS y JS puro).
+  </footer>
+
+  <script src="./main.js" defer></script>
+</body>
+
 </html>

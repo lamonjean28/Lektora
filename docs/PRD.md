@@ -6,10 +6,10 @@
 
 | Campo | Valor |
 | --- | --- |
-| Alumno | |
-| Proyecto n.º | |
-| Sitio de referencia | |
-| Compañero revisor | |
+| Alumno | Jean Lamon |
+| Proyecto n.º7 | Lektora (`lamonjean28/Lektora`) |
+| Sitio de referencia | Goodreads |
+| Compañero revisor | Por asignar / revisar en el tablero del curso |
 | URL desplegada | (se completa en el Sprint 5) |
 
 ## 1. Problema

@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Administra tus estanterías Quiero leer, Leyendo y Leído en Lektora." />
+    <title>Lektora · Mis estanterías</title>
+    <link rel="stylesheet" href="./styles.css" />
+</head>
+
+<body data-page="estanterias">
+    <header class="site-header">
+        <div class="header-inner">
+            <a class="brand-logo" href="./index.html">
+                <span class="brand-badge" aria-hidden="true">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2.2">
+                        <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
+                        <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
+                    </svg>
+                </span>
+                <span>Lektora</span>
+            </a>
+            <nav class="nav-menu" aria-label="Navegación principal">
+                <a class="nav-item" href="./index.html">Descubrir</a>
+                <a class="nav-item active" href="./estanterias.html">Mis estanterías</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="main-content">
+        <h1 class="page-heading">Mis estanterías</h1>
+        <p class="page-lead">Revisa tus libros por estado de lectura y actualiza tu estantería al instante.</p>
+
+        <div id="pestanas-estanterias" class="shelf-tabs" role="tablist" aria-label="Filtrar por estantería"></div>
+        <section id="lista-estanterias" class="catalog-grid" aria-label="Libros guardados en estanterías"></section>
+    </main>
+
+    <footer class="site-footer">
+        Lektora · Prototipo Sprint 1 (HTML, CSS y JS puro).
+    </footer>
+
+    <script src="./main.js" defer></script>
+</body>
+
+</html>
