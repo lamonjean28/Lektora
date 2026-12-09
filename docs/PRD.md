@@ -80,60 +80,60 @@ Lo que NO vas a construir.
 
 ## 8. Modelo de datos
 
-Diagrama entidad-relación y tablas PostgreSQL con tipos, claves y restricciones.
-GitHub dibuja diagramas Mermaid; edita este ejemplo:
+Diagrama entidad-relación (6 tablas en PostgreSQL, incluyendo la relación muchos a muchos `READING_LIST` ↔ `LIST_BOOK` ↔ `BOOK`):
 
+```mermaid
 erDiagram
-  USER ||--o{ BOOK : registra
-  USER ||--o{ READING_LIST : crea
-  USER ||--o{ REVIEW : escribe
-  BOOK ||--o{ REVIEW : recibe
-  BOOK ||--o{ READING_PROGRESS : registra
-  READING_LIST ||--o{ LIST_BOOK : incluye
-  BOOK ||--o{ LIST_BOOK : pertenece_a
+  USERS ||--o{ BOOKS : registra
+  USERS ||--o{ READING_LISTS : crea
+  USERS ||--o{ REVIEWS : escribe
+  BOOKS ||--o{ REVIEWS : recibe
+  BOOKS ||--o{ READING_PROGRESS : registra
+  READING_LISTS ||--o{ LIST_BOOKS : incluye
+  BOOKS ||--o{ LIST_BOOKS : pertenece_a
 
-  USER {
+  USERS {
     int id PK
-    text name
-    text email UK
-    timestamptz created_at
+    text name "NOT NULL"
+    text email UK "NOT NULL"
+    timestamptz created_at "NOT NULL"
   }
-  BOOK {
+  BOOKS {
     int id PK
-    int user_id FK
-    text title
-    text author
-    text genre
-    int total_pages
-    text shelf_status
-    timestamptz created_at
+    int user_id FK "NOT NULL"
+    text title "NOT NULL"
+    text author "NOT NULL"
+    text genre "NOT NULL"
+    int total_pages "NOT NULL CHECK > 0"
+    text shelf_status "NOT NULL CHECK enum"
+    timestamptz created_at "NOT NULL"
   }
   READING_PROGRESS {
     int id PK
-    int book_id FK
-    int current_page
-    timestamptz updated_at
+    int book_id FK "NOT NULL"
+    int current_page "NOT NULL CHECK >= 0"
+    timestamptz updated_at "NOT NULL"
   }
-  REVIEW {
+  REVIEWS {
     int id PK
-    int book_id FK
-    int user_id FK
-    int rating
-    text comment
-    timestamptz created_at
+    int book_id FK "NOT NULL"
+    int user_id FK "NOT NULL"
+    int rating "NOT NULL CHECK 1..5"
+    text comment "NOT NULL"
+    timestamptz created_at "NOT NULL"
   }
-  READING_LIST {
+  READING_LISTS {
     int id PK
-    int user_id FK
-    text name
+    int user_id FK "NOT NULL"
+    text name "NOT NULL"
     text description
-    timestamptz created_at
+    timestamptz created_at "NOT NULL"
   }
-  LIST_BOOK {
+  LIST_BOOKS {
     int id PK
-    int list_id FK
-    int book_id FK
-    int position
+    int list_id FK "NOT NULL"
+    int book_id FK "NOT NULL"
+    int position "NOT NULL CHECK >= 1"
   }
 
 ## 9. Reto técnico distintivo
