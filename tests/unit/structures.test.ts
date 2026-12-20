@@ -1,6 +1,7 @@
 // Pruebas unitarias de las estructuras de datos (épica E3).
 import { describe, expect, it } from 'vitest';
 import { DoublyLinkedList } from '../../src/shared/structures/linked-list.ts';
+import { Queue } from '../../src/shared/structures/queue.ts';
 
 describe('DoublyLinkedList (H3.1)', () => {
   it('append y prepend agregan al final y al inicio', () => {
@@ -41,8 +42,42 @@ describe('DoublyLinkedList (H3.1)', () => {
 });
 
 describe('Queue (H3.3)', () => {
-  it.todo('dequeue devuelve en el mismo orden en que entraron (FIFO)');
-  it.todo('dequeue es O(1) con 100.000 elementos');
+  it('dequeue devuelve en el mismo orden en que entraron (FIFO)', () => {
+    const queue = new Queue<string>();
+    expect(queue.peek()).toBeUndefined();
+    expect(queue.dequeue()).toBeUndefined();
+
+    queue.enqueue('Notificación 1');
+    queue.enqueue('Notificación 2');
+    queue.enqueue('Notificación 3');
+
+    expect(queue.size).toBe(3);
+    expect(queue.peek()).toBe('Notificación 1');
+
+    expect(queue.dequeue()).toBe('Notificación 1');
+    expect(queue.dequeue()).toBe('Notificación 2');
+    expect(queue.dequeue()).toBe('Notificación 3');
+    expect(queue.dequeue()).toBeUndefined();
+    expect(queue.size).toBe(0);
+  });
+
+  it('dequeue es O(1) con 100.000 elementos', () => {
+    const queue = new Queue<number>();
+    const total = 100_000;
+
+    for (let i = 0; i < total; i++) {
+      queue.enqueue(i);
+    }
+
+    const start = performance.now();
+    for (let i = 0; i < total; i++) {
+      queue.dequeue();
+    }
+    const elapsedMs = performance.now() - start;
+
+    expect(queue.size).toBe(0);
+    expect(elapsedMs).toBeLessThan(100); // Con shift() tardaría varios segundos
+  });
 });
 
 describe('HashTable (H3.4)', () => {
